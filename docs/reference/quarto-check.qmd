@@ -80,7 +80,7 @@ Quarto 1.11.9
 
 <!-- QUARTO_CHECK_RELEASE_BUILD_URL_START -->
 
-[View build log](https://github.com/mcanouil/quarto-codespaces/actions/runs/44992675056)
+[View build log](https://github.com/mcanouil/quarto-codespaces/actions/runs/46232464879)
 
 <!-- QUARTO_CHECK_RELEASE_BUILD_URL_END -->
 
@@ -147,7 +147,7 @@ Quarto 1.12.3
 
 <!-- QUARTO_CHECK_PRERELEASE_BUILD_URL_START -->
 
-[View build log](https://github.com/mcanouil/quarto-codespaces/actions/runs/44992675056)
+[View build log](https://github.com/mcanouil/quarto-codespaces/actions/runs/46232464879)
 
 <!-- QUARTO_CHECK_PRERELEASE_BUILD_URL_END -->
 
