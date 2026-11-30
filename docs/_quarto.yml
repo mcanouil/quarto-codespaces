@@ -29,7 +29,7 @@ website:
   # Twitter card, which atelier switches on; no `creator` or `site` handles,
   # since there is no X account to name.
   image: /assets/social/og-image.png
-  image-alt: "The Quarto Codespaces mark, a document outline with an amber chevron, beside the title Quarto Codespaces on a dark navy background."
+  image-alt: "Social card for quarto-codespaces: the name over the line 'Run Quarto, R, Python, Julia and TinyTeX in a Codespace or dev container.', with the type dev-container under a thin line."
   page-footer:
     right: |
       Licence: [MIT](https://github.com/mcanouil/quarto-codespaces?tab=MIT-1-ov-file#readme).
