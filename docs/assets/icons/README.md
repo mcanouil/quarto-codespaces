@@ -37,13 +37,10 @@ Writing the `.ico` straight from the transparent render makes ImageMagick store 
 | `../../favicon.ico`    | 32x32   | site root, for clients that ignore the SVG          |
 | `apple-touch-icon.png` | 180x180 | iOS home screen, opaque, roughly 10% padding        |
 | `icon-192.png`         | 192x192 | `site.webmanifest`                                  |
-| `icon-512.png`         | 512x512 | `site.webmanifest`, and the mark on the social card |
+| `icon-512.png`         | 512x512 | `site.webmanifest`                                  |
 
 There is no maskable icon: this is a documentation site, not an installable application.
 
-`icon-512.png` is also what `../social/og-image.typ` places on the social card, since Typst renders SVG through resvg, which ignores the media query.
-
 ## After a change
 
-Regenerate the rasters, then regenerate the social card, which embeds `icon-512.png`.
-See the header of `../social/og-image.typ`, which is how this site's card happens to be built rather than a prescribed approach.
+Regenerate the rasters.
