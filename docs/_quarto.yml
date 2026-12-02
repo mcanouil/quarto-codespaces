@@ -1,5 +1,12 @@
 project:
   type: atelier
+  # Generates changelog.qmd from CHANGELOG.md and _atelier-version.yml from
+  # CITATION.cff, and removes both afterwards.
+  # The leading ./ is required; a bare name fails to spawn. The scripts live in
+  # _scripts/, whose leading underscore keeps Quarto from treating it as
+  # content.
+  pre-render: ./_scripts/pre-render.sh
+  post-render: ./_scripts/post-render.sh
   render:
     - index.qmd
     - getting-started/
@@ -28,7 +35,7 @@ website:
   # width and height tags. The card inherits into both Open Graph and the
   # Twitter card, which atelier switches on; no `creator` or `site` handles,
   # since there is no X account to name.
-  image: /assets/social/og-image.png
+  image: assets/social/og-image.png
   image-alt: "Social card for quarto-codespaces: the name over the line 'Run Quarto, R, Python, Julia and TinyTeX in a Codespace or dev container.', with the type dev-container under a thin line."
   page-footer:
     right: |
@@ -45,7 +52,11 @@ website:
       - href: "#gitlink-widget"
         aria-label: "GitHub"
 
+# `_atelier-version.yml` sets `extensions.atelier.version`, the version atelier
+# shows beside the site title. _scripts/pre-render.sh writes it from
+# CITATION.cff, and _scripts/post-render.sh removes it.
 metadata-files:
+  - _atelier-version.yml
   - _sidebar-getting-started.yml
   - _sidebar-reference.yml
 
@@ -61,16 +72,12 @@ format:
   atelier-html:
     theme:
       light:
-        - brand
         - assets/stylesheets/theme.scss
       dark:
-        - brand
         - assets/stylesheets/theme.scss
 
 filters:
   - assets/filters/devcontainer-configurations.lua
-  - at: post-quarto
-    path: gitlink
 
 extensions:
   atelier:
