@@ -36,7 +36,7 @@ Quarto 1.11.9
       Version: 1.11.9
       Path: /opt/quarto/bin
 
-(|) Checking tools....................[✓] Checking tools....................OK
+[✓] Checking tools....................OK
       TinyTeX: (external install)
       Chrome Headless Shell: (not installed)
       VeraPDF: (not installed)
@@ -80,7 +80,7 @@ Quarto 1.11.9
 
 <!-- QUARTO_CHECK_RELEASE_BUILD_URL_START -->
 
-[View build log](https://github.com/mcanouil/quarto-codespaces/actions/runs/46232464879)
+[View build log](https://github.com/mcanouil/quarto-codespaces/actions/runs/47616748333)
 
 <!-- QUARTO_CHECK_RELEASE_BUILD_URL_END -->
 
@@ -147,7 +147,7 @@ Quarto 1.12.3
 
 <!-- QUARTO_CHECK_PRERELEASE_BUILD_URL_START -->
 
-[View build log](https://github.com/mcanouil/quarto-codespaces/actions/runs/46232464879)
+[View build log](https://github.com/mcanouil/quarto-codespaces/actions/runs/47616748333)
 
 <!-- QUARTO_CHECK_PRERELEASE_BUILD_URL_END -->
 
