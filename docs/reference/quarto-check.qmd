@@ -36,7 +36,7 @@ Quarto 1.11.9
       Version: 1.11.9
       Path: /opt/quarto/bin
 
-[✓] Checking tools....................OK
+(|) Checking tools....................[✓] Checking tools....................OK
       TinyTeX: (external install)
       Chrome Headless Shell: (not installed)
       VeraPDF: (not installed)
@@ -64,7 +64,7 @@ Quarto 1.11.9
 (|) Checking Knitr engine render......[✓] Checking Knitr engine render......OK
 
 (|) Checking Python 3 installation....[✓] Checking Python 3 installation....OK
-      Version: 3.15.2
+      Version: 3.15.3
       Path: /usr/local/python/current/bin/python3
       Jupyter: 5.9.1
       Kernels: julia-1.13, python3
@@ -80,7 +80,7 @@ Quarto 1.11.9
 
 <!-- QUARTO_CHECK_RELEASE_BUILD_URL_START -->
 
-[View build log](https://github.com/mcanouil/quarto-codespaces/actions/runs/47616748333)
+[View build log](https://github.com/mcanouil/quarto-codespaces/actions/runs/49075599176)
 
 <!-- QUARTO_CHECK_RELEASE_BUILD_URL_END -->
 
@@ -131,7 +131,7 @@ Quarto 1.12.3
 (|) Checking Knitr engine render......[✓] Checking Knitr engine render......OK
 
 (|) Checking Python 3 installation....[✓] Checking Python 3 installation....OK
-      Version: 3.15.2
+      Version: 3.15.3
       Path: /usr/local/python/current/bin/python3
       Jupyter: 5.9.1
       Kernels: julia-1.13, python3
@@ -147,7 +147,7 @@ Quarto 1.12.3
 
 <!-- QUARTO_CHECK_PRERELEASE_BUILD_URL_START -->
 
-[View build log](https://github.com/mcanouil/quarto-codespaces/actions/runs/47616748333)
+[View build log](https://github.com/mcanouil/quarto-codespaces/actions/runs/49075599176)
 
 <!-- QUARTO_CHECK_PRERELEASE_BUILD_URL_END -->
 
