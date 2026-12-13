@@ -17,7 +17,7 @@ No local installation, no version drift, and the same container whether you run 
 
 [Purpose-built image]{.codespaces-action-label}
 
-[![Open in GitHub Codespaces with the purpose-built image](https://github.com/codespaces/badge.svg)](https://codespaces.new/mcanouil/quarto-codespaces?quickstart=1&devcontainer_path=.devcontainer%2Fdevcontainer.json)
+[![Open in GitHub Codespaces with the purpose-built image](https://github.com/codespaces/badge.svg){fig-alt="Open in GitHub Codespaces with the purpose-built image"}](https://codespaces.new/mcanouil/quarto-codespaces?quickstart=1&devcontainer_path=.devcontainer%2Fdevcontainer.json)
 
 Everything preinstalled, fastest to start.
 
@@ -27,7 +27,7 @@ Everything preinstalled, fastest to start.
 
 [Universal base image]{.codespaces-action-label}
 
-[![Open in GitHub Codespaces with the universal base image](https://github.com/codespaces/badge.svg)](https://codespaces.new/mcanouil/quarto-codespaces?quickstart=1&devcontainer_path=.devcontainer%2Funiversal%2Fdevcontainer.json)
+[![Open in GitHub Codespaces with the universal base image](https://github.com/codespaces/badge.svg){fig-alt="Open in GitHub Codespaces with the universal base image"}](https://codespaces.new/mcanouil/quarto-codespaces?quickstart=1&devcontainer_path=.devcontainer%2Funiversal%2Fdevcontainer.json)
 
 Lighter on your GitHub storage quota.
 
