@@ -1,6 +1,6 @@
 {
   "id": "quarto-computing-dependencies",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "name": "Install Computing Dependencies for Quarto",
   "description": "Install R, Python, and Julia dependencies for Quarto.",
   "options": {
@@ -12,7 +12,12 @@
     "rDeps": {
       "type": "string",
       "default": "rmarkdown",
-      "description": "Specify what R dependencies to install."
+      "description": "Comma-separated R packages, installed with `rig pkg install` into the default library."
+    },
+    "rToolDeps": {
+      "type": "string",
+      "default": "languageserver",
+      "description": "Comma-separated R packages installed into rig's `tools` library, which every rig project adds to its library path."
     },
     "pythonDeps": {
       "type": "string",
@@ -26,13 +31,6 @@
     }
   },
   "dependsOn": {
-    "ghcr.io/rocker-org/devcontainer-features/r-rig:1": {
-      "version": "release",
-      "vscodeRSupport": "none",
-      "installDevTools": "false",
-      "installREnv": "true",
-      "installRMarkdown": "false"
-    },
     "ghcr.io/devcontainers/features/python:1": {
       "version": "latest",
       "enableShared": "true"
@@ -44,7 +42,7 @@
   "installsAfter": [
     "ghcr.io/devcontainers/features/common-utils",
     "ghcr.io/devcontainers/features/git",
-    "ghcr.io/rocker-org/devcontainer-features/r-rig",
+    "./rig",
     "ghcr.io/devcontainers/features/python",
     "ghcr.io/julialang/devcontainer-features/julia"
   ]

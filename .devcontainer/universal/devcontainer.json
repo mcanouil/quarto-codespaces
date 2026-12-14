@@ -25,9 +25,14 @@
   },
   "remoteUser": "codespace",
   "features": {
+    "./rig": {
+      "version": "latest",
+      "rVersion": "release"
+    },
     "./quarto-computing-dependencies": {
       "installOnPlatforms": "amd64",
       "rDeps": "rmarkdown,languageserver,prompt,lintr",
+      "rToolDeps": "languageserver,lintr,prompt",
       "pythonDeps": "jupyter,papermill",
       "juliaDeps": "IJulia"
     },

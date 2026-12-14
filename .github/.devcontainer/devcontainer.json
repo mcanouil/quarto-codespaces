@@ -50,8 +50,13 @@
       "version": "latest",
       "ppa": "false"
     },
+    "./rig": {
+      "version": "latest",
+      "rVersion": "release"
+    },
     "./quarto-computing-dependencies": {
       "rDeps": "rmarkdown,languageserver",
+      "rToolDeps": "languageserver",
       "pythonDeps": "jupyter,papermill",
       "juliaDeps": "IJulia"
     },

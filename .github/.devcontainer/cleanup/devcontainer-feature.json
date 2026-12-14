@@ -5,6 +5,7 @@
   "description": "Remove user caches and temporary files (for example ~/.cache/R). Intended to run last.",
   "installsAfter": [
     "ghcr.io/devcontainers/features/common-utils",
+    "./rig",
     "./quarto-computing-dependencies",
     "./uv",
     "./chrome",

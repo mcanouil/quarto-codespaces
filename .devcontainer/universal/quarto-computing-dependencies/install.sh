@@ -9,8 +9,14 @@ USERNAME=${USERNAME:-${_REMOTE_USER:-"automatic"}}
 PLATFORMS=${INSTALL_ON_PLATFORMS:-"amd64,arm64"}
 
 R_DEPS=${RDEPS:-"rmarkdown"}
+R_TOOL_DEPS=${RTOOLDEPS:-"languageserver"}
 PYTHON_DEPS=${PYTHONDEPS:-"jupyter,papermill"}
 JULIA_DEPS=${JULIADEPS:-"IJulia"}
+
+if ! command -v rig >/dev/null 2>&1; then
+  echo "(!) rig is not installed. Add the ./rig feature before this feature."
+  exit 1
+fi
 
 if [ "$(id -u)" -ne 0 ]; then
   echo -e 'Script must be run as root. Use sudo, su, or add "USER root" to your Dockerfile before running this script.'
@@ -42,8 +48,17 @@ fi
 
 quarto_r_deps() {
   local deps=$1
-  deps=${deps//,/\",\"}
-  su "${USERNAME}" -c "Rscript -e 'pak::pkg_install(c(\"${deps}\"))'"
+  deps=${deps//,/ }
+  su "${USERNAME}" -c "rig pkg install ${deps}"
+}
+
+quarto_r_tool_deps() {
+  local deps=$1
+  deps=${deps//,/ }
+  if ! grep -q '^tools' <<<"$(su "${USERNAME}" -c "rig library list")"; then
+    su "${USERNAME}" -c "rig library add tools"
+  fi
+  su "${USERNAME}" -c "rig pkg install --library tools ${deps}"
 }
 
 quarto_python_deps() {
@@ -63,6 +78,7 @@ quarto_julia_deps() {
 if [[ ",${PLATFORMS}," == *",${architecture},"* ]]; then
   apt-get update -y && apt-get install -y --no-install-recommends libuv1-dev && rm -rf /var/lib/apt/lists/*
   quarto_r_deps "${R_DEPS}"
+  quarto_r_tool_deps "${R_TOOL_DEPS}"
   quarto_python_deps "${PYTHON_DEPS}"
   quarto_julia_deps "${JULIA_DEPS}"
 else
