@@ -45,15 +45,12 @@ It also installs a fixed editor setup, shared by all the image-based configurati
 ```json
 {
   "r.rterm.option": ["--no-save", "--no-restore-data", "--quiet"],
-  "r.useRenvLibPath": true,
   "[r]": {
     "editor.defaultFormatter": "Posit.air-vscode",
     "editor.formatOnSave": true
   }
 }
 ```
-
-`r.useRenvLibPath` makes the R extension follow a project-local `renv` library, which is what [`init-env.sh`](init-env.qmd) creates.
 
 ## The universal configuration
 

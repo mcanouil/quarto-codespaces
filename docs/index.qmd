@@ -8,7 +8,7 @@ toc: false
 
 [Ready to render]{.codespaces-hero-eyebrow}
 
-Open a browser tab and get a full Quarto toolchain: the Quarto CLI, R with `renv`, Python with `uv` and Jupyter, Julia with `IJulia`, TinyTeX for PDF, and headless Chromium for screenshots and Decktape.
+Open a browser tab and get a full Quarto toolchain: the Quarto CLI, R with rig, Python with `uv` and Jupyter, Julia with `IJulia`, TinyTeX for PDF, and headless Chromium for screenshots and Decktape.
 No local installation, no version drift, and the same container whether you run it in the cloud or on your own machine.
 
 ::: {.codespaces-actions}
@@ -81,7 +81,7 @@ The Quarto CLI with Pandoc, Dart Sass, Deno, and Typst, installed through the `q
 
 ### R
 
-R from `r-rig` with `renv` enabled, plus `rmarkdown` and `languageserver`, wired to the R and Air extensions with format-on-save.
+R from rig, with `rmarkdown` and `languageserver`, and editor tools in the `tools` library of rig, wired to the R and Air extensions with format-on-save.
 
 :::
 

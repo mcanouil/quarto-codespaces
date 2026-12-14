@@ -72,4 +72,4 @@ Once the container is up, `quarto check` reports the state of every engine.
 The [Quarto check output](../reference/quarto-check.qmd) page shows what the latest build produces, so you can compare against a known-good run.
 
 Language environments are not created for you.
-Run [`init-env.sh`](../reference/init-env.qmd) when you want a project-local `renv`, `uv`, or Julia environment.
+Run [`init-env.sh`](../reference/init-env.qmd) when you want a project-local rig, `uv`, or Julia environment.
