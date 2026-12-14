@@ -17,6 +17,10 @@ initialise_r() {
   local deps=$1
   deps=${deps//,/ }
   if [ "${FORCE}" = true ] || [ ! -f "rproj.toml" ]; then
+    if ! command -v rig >/dev/null 2>&1; then
+      echo "rig is not installed. Install rig 0.11.0 or newer from https://github.com/r-lib/rig, then run this script again."
+      exit 1
+    fi
     if [ "${FORCE}" = true ]; then
       rig proj init --force
     else

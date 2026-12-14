@@ -20,7 +20,7 @@ Run it once, in your project directory, when you want lock files under version c
 | Option | Default | Description |
 | --- | --- | --- |
 | `--what`, `-w` | `all` | Which environment to initialise: `all`, `r`, `python`, or `julia`. |
-| `--force`, `-f` | off | Reinitialise even when the lock file already exists. |
+| `--force`, `-f` | off | Reinitialise even when the marker file already exists. |
 | `--help`, `-h` | | Print the usage message and exit. |
 
 :::
@@ -56,7 +56,10 @@ R reads `.Renviron` only from the directory where it starts.
 If you start R or `quarto render` in a subdirectory, R uses the default library of the container.
 Run commands from the project directory, for example `quarto render reports/report.qmd`.
 `rig proj add` records `rmarkdown` in `rproj.toml`, writes the exact versions to `rproj.lock`, and installs the packages into `.rvenv/`.
-Commit `rproj.toml`, `rproj.lock`, `.Renviron`, and `.rvenvlib/`.
+Commit `rproj.toml`, `rproj.lock`, `.Renviron`, `.rvenvlib/`, and `.gitignore`.
+`rig proj init` adds `.rvenv` to `.gitignore`.
+If `.Renviron` already exists, rig adds its settings in a block between `# rig rvenv start` and `# rig rvenv end`, and keeps your other lines.
+Do not set `R_LIBS_USER` or `R_DEFAULT_PACKAGES` after this block, because these settings stop R from using the project library.
 `.rvenv/` is ignored by Git, and `rig proj sync` creates it again from `rproj.lock`.
 
 Inside a rig project, R does not see the default library of the container.
