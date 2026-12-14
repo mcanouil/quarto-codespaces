@@ -58,7 +58,7 @@ It also installs a fixed editor setup, shared by all the image-based configurati
 
 - It builds from `mcr.microsoft.com/devcontainers/universal:latest` instead of pulling this project's image, because Codespaces already caches Microsoft's base image; using it keeps your storage quota down at the cost of a longer first start.
 - The remote user is `codespace`, not `vscode`.
-- It vendors its own copies of the `quarto-computing-dependencies` and `uv` [features](features.qmd), and restricts the computing dependencies to `installOnPlatforms: amd64`.
+- It vendors its own copies of the `rig`, `quarto-computing-dependencies`, and `uv` [features](features.qmd), and restricts the computing dependencies to `installOnPlatforms: amd64`.
 - It installs two extra R packages, `prompt` and `lintr`, on top of `rmarkdown` and `languageserver`.
 - It lets the `quarto-cli` feature install TinyTeX (`installTinyTex: true`) rather than using this project's `tinytex` feature, and skips Chromium.
 
