@@ -1,0 +1,24 @@
+{
+  "id": "rig",
+  "version": "1.0.0",
+  "name": "rig",
+  "description": "Install rig, the R installation manager, and R.",
+  "options": {
+    "version": {
+      "default": "latest",
+      "description": "Select the rig version to install (0.11.0 or newer).",
+      "proposals": ["latest"],
+      "type": "string"
+    },
+    "rVersion": {
+      "default": "release",
+      "description": "Select the R version to install with rig.",
+      "proposals": ["release", "devel", "4.5"],
+      "type": "string"
+    }
+  },
+  "installsAfter": [
+    "ghcr.io/devcontainers/features/common-utils",
+    "ghcr.io/devcontainers/features/git"
+  ]
+}
