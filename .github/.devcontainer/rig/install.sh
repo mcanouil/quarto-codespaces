@@ -39,13 +39,12 @@ check_packages() {
 }
 
 install_rig() {
-  local version=$1
-  local url
+  local version=${1#v}
+  local tag="v${version}"
   if [ "${version}" = "latest" ]; then
-    url="https://github.com/r-lib/rig/releases/download/latest/rig-linux-${rig_architecture}-latest.tar.gz"
-  else
-    url="https://github.com/r-lib/rig/releases/download/v${version#v}/rig-linux-${rig_architecture}-${version#v}.tar.gz"
+    tag="latest"
   fi
+  local url="https://github.com/r-lib/rig/releases/download/${tag}/rig-linux-${rig_architecture}-${version}.tar.gz"
   check_packages curl ca-certificates
   if ! curl --proto '=https' --tlsv1.2 -fsSL "${url}" | tar xz -C /usr/local; then
     echo "(!) Could not download rig ${version} from ${url}. Check that this rig release exists."

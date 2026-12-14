@@ -55,7 +55,7 @@ quarto_r_deps() {
 quarto_r_tool_deps() {
   local deps=$1
   deps=${deps//,/ }
-  if ! grep -q '^tools' <<<"$(su "${USERNAME}" -c "rig library list")"; then
+  if ! grep -q '"name": "tools"' <<<"$(su "${USERNAME}" -c "rig library list --json")"; then
     su "${USERNAME}" -c "rig library add tools"
   fi
   su "${USERNAME}" -c "rig pkg install --library tools ${deps}"
