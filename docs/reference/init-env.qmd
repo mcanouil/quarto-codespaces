@@ -51,7 +51,10 @@ To use different ones, edit the calls at the bottom of `init-env.sh`, or add pac
 
 Runs `rig proj init`, then `rig proj add rmarkdown`.
 `rig proj init` writes `rproj.toml`, the project manifest, with the R version of the container.
-It also writes `.Renviron` and `.rvenvlib/`, which make R use the project library when it starts in the project directory or in a subdirectory.
+It also writes `.Renviron` and `.rvenvlib/`, which make R use the project library when R starts in the project directory.
+R reads `.Renviron` only from the directory where it starts.
+If you start R or `quarto render` in a subdirectory, R uses the default library of the container.
+Run commands from the project directory, for example `quarto render reports/report.qmd`.
 `rig proj add` records `rmarkdown` in `rproj.toml`, writes the exact versions to `rproj.lock`, and installs the packages into `.rvenv/`.
 Commit `rproj.toml`, `rproj.lock`, `.Renviron`, and `.rvenvlib/`.
 `.rvenv/` is ignored by Git, and `rig proj sync` creates it again from `rproj.lock`.
