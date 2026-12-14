@@ -25,9 +25,14 @@
   },
   "remoteUser": "codespace",
   "features": {
+    "./rig": {
+      "version": "latest",
+      "rVersion": "release"
+    },
     "./quarto-computing-dependencies": {
       "installOnPlatforms": "amd64",
       "rDeps": "rmarkdown,languageserver,prompt,lintr",
+      "rToolDeps": "languageserver,lintr,prompt",
       "pythonDeps": "jupyter,papermill",
       "juliaDeps": "IJulia"
     },
@@ -58,7 +63,6 @@
       ],
       "settings": {
         "r.rterm.option": ["--no-save", "--no-restore-data", "--quiet"],
-        "r.useRenvLibPath": true,
         "[r]": {
           "editor.defaultFormatter": "Posit.air-vscode",
           "editor.formatOnSave": true

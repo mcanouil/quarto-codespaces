@@ -3,7 +3,7 @@
 [![Dev Container Docker Image Build](https://github.com/mcanouil/quarto-codespaces/actions/workflows/devcontainer.yml/badge.svg?event=release)](https://github.com/mcanouil/quarto-codespaces/actions/workflows/devcontainer.yml)[![Codespaces Prebuilds](https://github.com/mcanouil/quarto-codespaces/actions/workflows/codespaces/create_codespaces_prebuilds/badge.svg)](https://github.com/mcanouil/quarto-codespaces/actions/workflows/codespaces/create_codespaces_prebuilds)
 
 [GitHub Codespaces](https://github.com/features/codespaces) and [Development Containers](https://containers.dev/) with [Quarto](https://quarto.org/), R, Python, and Julia, ready to render.
-The image carries the Quarto CLI, R with `renv`, Python with `uv` and Jupyter, Julia with `IJulia`, TinyTeX for PDF output, and headless Chrome or Chromium for screenshots and Decktape.
+The image carries the Quarto CLI, R with rig, Python with `uv` and Jupyter, Julia with `IJulia`, TinyTeX for PDF output, and headless Chrome or Chromium for screenshots and Decktape.
 
 **Documentation: <https://m.canouil.dev/quarto-codespaces>**
 

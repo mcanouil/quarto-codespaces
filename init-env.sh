@@ -5,8 +5,8 @@ set -euo pipefail
 show_help() {
   echo "Usage: $0 [--what/-w all|r|python|julia] [--force/-f] [--help/-h]"
   echo "  --what/-w: Specify what to initialise (default: all)."
-  echo "    all: Initialise R (renv), Python (uv), and Julia (project)."
-  echo "    r: Initialise R (renv)."
+  echo "    all: Initialise R (rig project), Python (uv), and Julia (project)."
+  echo "    r: Initialise R (rig project)."
   echo "    python: Initialise Python (uv)."
   echo "    julia: Initialise Julia (project)."
   echo "  --force/-f: Force initialisation regardless of existing files."
@@ -15,14 +15,19 @@ show_help() {
 
 initialise_r() {
   local deps=$1
-  deps=${deps//,/\",\"}
-  if [ "${FORCE}" = true ] || [ ! -f "renv.lock" ]; then
-    if [ -f ".Rprofile" ] && grep -q 'source("renv/activate.R")' .Rprofile; then
-      sed -i.bak '/source("renv\/activate.R")/d' .Rprofile && rm -f .Rprofile.bak
+  deps=${deps//,/ }
+  if [ "${FORCE}" = true ] || [ ! -f "rproj.toml" ]; then
+    if ! command -v rig >/dev/null 2>&1; then
+      echo "rig is not installed. Install rig 0.11.0 or newer from https://github.com/r-lib/rig, then run this script again."
+      exit 1
     fi
-    Rscript -e 'renv::init(bare = FALSE)'
-    Rscript -e "renv::install(c('${deps}'))"
-    Rscript -e 'renv::snapshot(type = "all")'
+    if [ "${FORCE}" = true ]; then
+      rig proj init --force
+    else
+      rig proj init
+    fi
+    # shellcheck disable=SC2086
+    rig proj add ${deps}
   fi
 }
 
@@ -76,12 +81,12 @@ done
 
 case ${WHAT} in
   all)
-    initialise_r "rmarkdown,languageserver"
+    initialise_r "rmarkdown"
     initialise_uv "jupyter,papermill"
     initialise_julia "IJulia"
     ;;
   r)
-    initialise_r "rmarkdown,languageserver"
+    initialise_r "rmarkdown"
     ;;
   python)
     initialise_uv "jupyter,papermill"

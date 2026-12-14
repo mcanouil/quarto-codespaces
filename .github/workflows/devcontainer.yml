@@ -30,6 +30,7 @@ jobs:
       - name: Verify duplicated dev container features are identical
         run: |
           diff -r .github/.devcontainer/uv .devcontainer/universal/uv
+          diff -r .github/.devcontainer/rig .devcontainer/universal/rig
           diff -r .github/.devcontainer/quarto-computing-dependencies .devcontainer/universal/quarto-computing-dependencies
 
   build:

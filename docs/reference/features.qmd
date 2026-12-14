@@ -4,23 +4,40 @@ subtitle: "The features this repository builds, and the upstream ones they pull 
 ---
 
 The [container images](images.qmd) are assembled from Dev Container features rather than a hand-written Dockerfile.
-Six of them are local to this repository, under `.github/.devcontainer/`, and the rest come from upstream registries.
+Seven of them are local to this repository, under `.github/.devcontainer/`, and the rest come from upstream registries.
 
-They are ordered through `installsAfter`, so the graph resolves to: common utilities and Git, then the language runtimes and their packages, then `uv`, Chrome, Decktape, the Quarto CLI, TinyTeX, the GitHub CLI, and finally the cleanup pass.
+They are ordered through `installsAfter`, so the graph resolves to: common utilities and Git, then rig and R, then the language runtimes and their packages, then `uv`, Chrome, Decktape, the Quarto CLI, TinyTeX, the GitHub CLI, and finally the cleanup pass.
 
 ## Local features
+
+### `rig`
+
+Installs [rig](https://github.com/r-lib/rig), the R installation manager, into `/usr/local`, then installs R with `rig add`.
+The feature does not install `pak`.
+The build stops if the rig version is older than 0.11.0, because older versions do not have the `rig proj` commands.
+
+::: {.codespaces-tags}
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `version` | `latest` | `latest`, or a release number from the `r-lib/rig` repository, for example `0.12.0`. |
+| `rVersion` | `release` | The R version that `rig add` installs, for example `release`, `devel`, or `4.5`. |
+
+:::
 
 ### `quarto-computing-dependencies`
 
 Installs the R, Python, and Julia packages Quarto needs to render computations.
-It declares `dependsOn` for the runtimes themselves, so requesting this one feature brings in R, Python, and Julia.
+It declares `dependsOn` for Python and Julia, so this feature brings in both runtimes.
+R comes from the `rig` feature, which must be in the same configuration.
 
 ::: {.codespaces-tags}
 
 | Option | Default | Description |
 | --- | --- | --- |
 | `installOnPlatforms` | `amd64,arm64` | Architectures to install on; other architectures are skipped with a message rather than failing. |
-| `rDeps` | `rmarkdown` | Comma-separated R packages, installed with `pak::pkg_install()`. |
+| `rDeps` | `rmarkdown` | Comma-separated R packages, installed with `rig pkg install` into the default library. |
+| `rToolDeps` | `languageserver` | Comma-separated R packages, installed into the `tools` library of rig. Every rig project adds this library to its library path. |
 | `pythonDeps` | `jupyter,papermill` | Comma-separated Python packages, installed with `pip`. |
 | `juliaDeps` | `IJulia` | Comma-separated Julia packages, installed with `Pkg.add()`. |
 
@@ -28,11 +45,16 @@ It declares `dependsOn` for the runtimes themselves, so requesting this one feat
 
 Runtime dependencies, each pinned to its release channel:
 
-- `ghcr.io/rocker-org/devcontainer-features/r-rig:1` with `installREnv: true` and without the extra R tooling, since `rmarkdown` is installed through `rDeps` instead.
 - `ghcr.io/devcontainers/features/python:1` with `enableShared: true`, which the R `reticulate` and Quarto Jupyter paths need.
 - `ghcr.io/julialang/devcontainer-features/julia:1` on the release channel.
 
-R and Julia packages are installed as the remote user, so they land in that user's library rather than the system one.
+R and Julia packages are installed as the remote user, so they go into the library of that user, not the system library.
+rig installs the system packages that R packages need with `sudo`, so the remote user must have `sudo` without a password.
+Both configurations of this repository give the remote user this access.
+
+The editor tools are in two libraries on purpose.
+The default library serves R sessions outside a rig project.
+The `tools` library serves R sessions inside a rig project, which do not see the default library.
 
 ### `uv`
 
@@ -107,7 +129,7 @@ The `quarto-cli` feature is told not to install TinyTeX or Chromium because the 
 
 ## Duplication in the universal configuration
 
-`.devcontainer/universal/` keeps its own copies of `quarto-computing-dependencies` and `uv`, because a Dev Container configuration can only reference local features inside its own context directory.
+`.devcontainer/universal/` keeps its own copies of `rig`, `quarto-computing-dependencies`, and `uv`, because a Dev Container configuration can only reference local features inside its own context directory.
 
-The `check-feature-sync` job in the build workflow runs `diff -r` between the two pairs of directories and fails the build if they drift.
+The `check-feature-sync` job in the build workflow runs `diff -r` between the three pairs of directories and fails the build if they drift.
 When you change one, change the other identically.
