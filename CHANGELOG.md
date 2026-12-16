@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2026.12.16 (2026-12-16)
+
 - feat: R and its packages now come from rig, and `init-env.sh` creates a rig project instead of a renv one. The image no longer includes renv or pak. (#202)
 
 ## 2026.11.02 (2026-11-02)
