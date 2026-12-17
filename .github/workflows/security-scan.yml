@@ -77,8 +77,9 @@ jobs:
         run: |
           set -euo pipefail
           args=()
-          if [ -f previous/inventory.json ]; then
-            args+=(--previous previous/inventory.json)
+          previous_inventory="$(find previous -name inventory.json -print -quit)"
+          if [ -n "${previous_inventory}" ]; then
+            args+=(--previous "${previous_inventory}")
           fi
           python3 .github/security/findings.py \
             --input "${SCAN_TAG}=scan/${SCAN_TAG}.json" \
