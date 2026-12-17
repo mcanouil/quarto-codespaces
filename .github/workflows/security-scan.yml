@@ -14,6 +14,7 @@ concurrency:
 permissions:
   contents: read
   security-events: write
+  issues: write
   packages: read
   actions: read
 
@@ -91,6 +92,26 @@ jobs:
         with:
           sarif_file: results/trivy.sarif
           category: trivy-release
+
+      - name: Get the App token
+        id: token
+        uses: mcanouil/release-actions/token@v1
+        with:
+          app-id: ${{ vars.APP_ID }}
+          app-key: ${{ secrets.APP_KEY }}
+
+      - name: Update the pinned issue
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          TOKEN_SOURCE: ${{ steps.token.outputs.source }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          if [ "${TOKEN_SOURCE}" != "app" ]; then
+            echo "The App token is not set: the pinned issue uses GITHUB_TOKEN." >>"${GITHUB_STEP_SUMMARY}"
+          fi
+          .github/security/update-issue.sh \
+            results/issue.md results/new-critical.txt "${RUN_URL}"
 
       - name: Upload inventory
         uses: actions/upload-artifact@v7
