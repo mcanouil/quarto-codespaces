@@ -1,6 +1,8 @@
 name: "Security: Docker Image Scan"
 
 on:
+  schedule:
+    - cron: "30 5 * * *"
   workflow_dispatch:
   workflow_run:
     workflows: ["Build: Docker Images"]
@@ -25,10 +27,11 @@ env:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    name: Scan - ${{ github.event.workflow_run.head_branch || 'release' }}
+    name: Scan - all tags
     if: >-
       ${{
         github.event_name == 'workflow_dispatch' ||
+        github.event_name == 'schedule' ||
         (
           github.event.workflow_run.conclusion == 'success' &&
           contains(fromJSON('["schedule", "release", "workflow_dispatch"]'), github.event.workflow_run.event)
@@ -43,20 +46,25 @@ jobs:
         with:
           version: ${{ env.TRIVY_VERSION }}
 
-      - name: Scan image
+      - name: Scan every tag
+        id: scan
         env:
+          GH_TOKEN: ${{ github.token }}
           TRIVY_USERNAME: ${{ github.actor }}
           TRIVY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          mkdir -p scan
-          trivy image \
-            --image-src remote \
-            --scanners vuln \
-            --show-suppressed \
-            --format json \
-            --output "scan/${SCAN_TAG}.json" \
-            "ghcr.io/${GITHUB_REPOSITORY}:${SCAN_TAG}"
+          .github/security/fetch-sboms.sh scan
+          echo "tags=$(cat scan/tags.txt)" >>"${GITHUB_OUTPUT}"
+          if [ -s scan/fallbacks.txt ]; then
+            {
+              echo "### Images scanned directly"
+              echo
+              echo "These tags had no current SBOM."
+              echo
+              sed 's/^/- /' scan/fallbacks.txt
+            } >>"${GITHUB_STEP_SUMMARY}"
+          fi
 
       - name: Download previous inventory
         env:
@@ -75,16 +83,21 @@ jobs:
             || echo "Previous inventory could not be downloaded."
 
       - name: Merge and classify findings
+        env:
+          EXPECTED_TAGS: ${{ steps.scan.outputs.tags }}
         run: |
           set -euo pipefail
           args=()
+          for json in scan/*.json; do
+            tag="$(basename "${json}" .json)"
+            args+=(--input "${tag}=${json}")
+          done
           previous_inventory="$(find previous -name inventory.json -print -quit)"
           if [ -n "${previous_inventory}" ]; then
             args+=(--previous "${previous_inventory}")
           fi
           python3 .github/security/findings.py \
-            --input "${SCAN_TAG}=scan/${SCAN_TAG}.json" \
-            --expected "${SCAN_TAG}" \
+            --expected "${EXPECTED_TAGS}" \
             --rules .github/security/upstream-only.json \
             "${args[@]}" \
             --out-dir results
