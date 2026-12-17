@@ -8,7 +8,7 @@
 - fix: Dated tags such as `release-<YYYYMMDDHHMM>` keep resolving. (#204)
 - feat: The Security tab lists only findings this project can fix.
   A pinned issue lists the unfixed ones. (#205)
-- feat: Every current image tag is checked for vulnerabilities every day. (#PR)
+- feat: Every current image tag is checked for vulnerabilities every day. (#206)
 
 ## 2026.12.16 (2026-12-16)
 

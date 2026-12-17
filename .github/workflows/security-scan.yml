@@ -41,6 +41,13 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
+      - name: Login to Docker registry
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Set up Trivy
         uses: aquasecurity/setup-trivy@v0.3.1
         with:
@@ -63,6 +70,13 @@ jobs:
               echo "These tags had no current SBOM."
               echo
               sed 's/^/- /' scan/fallbacks.txt
+            } >>"${GITHUB_STEP_SUMMARY}"
+          fi
+          if [ -s scan/skipped.txt ]; then
+            {
+              echo "### Tags not in the registry"
+              echo
+              sed 's/^/- /' scan/skipped.txt
             } >>"${GITHUB_STEP_SUMMARY}"
           fi
 
