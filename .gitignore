@@ -2,3 +2,4 @@
 _site/
 
 /.luarc.json
+__pycache__/
