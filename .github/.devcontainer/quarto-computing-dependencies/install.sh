@@ -86,7 +86,7 @@ else
 fi
 
 USER_HOME="$(getent passwd "${USERNAME}" | cut -d: -f6)"
-rm -rf "${USER_HOME}/.cache/rig" "${USER_HOME}/.julia/logs" /root/.cache/rig /root/.cache/pip
+rm -rf "${USER_HOME}/.cache/rig" "${USER_HOME}/.julia/logs"
 
 apt-get clean && rm -rf /var/lib/apt/lists/*
 
