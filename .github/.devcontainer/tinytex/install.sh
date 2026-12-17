@@ -60,6 +60,7 @@ install_tinytex() {
   TINYTEX_INSTALL_DIR="${TINYTEX_OPT}/bin/$(uname -m)-linux"
   "${TINYTEX_INSTALL_DIR}/tlmgr" option sys_bin /usr/local/bin
   "${TINYTEX_INSTALL_DIR}/tlmgr" path add
+  rm -f "${TINYTEX_OPT}"/tlpkg/texlive.tlpdb.main.*
   echo "TinyTeX installation complete."
 
   # Set ownership so the primary user can manage TinyTeX (including chmod

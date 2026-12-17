@@ -1,6 +1,6 @@
 {
   "id": "quarto-computing-dependencies",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "name": "Install Computing Dependencies for Quarto",
   "description": "Install R, Python, and Julia dependencies for Quarto.",
   "options": {

@@ -39,6 +39,8 @@ install_decktape() {
 
 install_decktape "${VERSION}"
 
+rm -rf /root/.npm /tmp/node-compile-cache
+
 apt-get clean && rm -rf /var/lib/apt/lists/*
 
 echo "Done!"

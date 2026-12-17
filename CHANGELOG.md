@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- perf: The image is about 240 MB smaller to download.
+  Features clear their caches as they install, and Git comes from the PPA.
+  The default Codespace no longer reinstalls Quarto, so it starts faster. (#204)
+- fix: Dated tags such as `release-<YYYYMMDDHHMM>` keep resolving. (#204)
+
 ## 2026.12.16 (2026-12-16)
 
 - feat: R and its packages now come from rig, and `init-env.sh` creates a rig project instead of a renv one. The image no longer includes renv or pak. (#202)

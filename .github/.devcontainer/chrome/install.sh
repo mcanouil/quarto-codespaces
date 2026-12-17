@@ -58,6 +58,7 @@ install_chromium_arm64() {
   fi
   chmod -R a+rX "${PLAYWRIGHT_BROWSERS_PATH}"
   ln -sf "${chrome_bin}" /usr/local/bin/chromium
+  rm -rf /root/.npm /tmp/node-compile-cache
 }
 
 if [ "${arch}" = "amd64" ]; then
