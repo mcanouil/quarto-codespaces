@@ -73,33 +73,28 @@ fetch_sbom() {
 for tag in "${tags[@]}"; do
 	reason=""
 	sbom_dir=""
-	if sbom_dir="$(fetch_sbom "${tag}")"; then
+	if message="$(fetch_sbom "${tag}")"; then
+		sbom_dir="${message}"
 		current="$(registry_digest "${tag}")"
 		stored="$(tr -d '[:space:]' <"${sbom_dir}/digest.txt")"
 		if [ -z "${current}" ] || [ "${current}" != "${stored}" ]; then
 			reason="SBOM is stale (stored ${stored:-none}, registry ${current:-none})"
 		fi
 	else
-		reason="${sbom_dir:-SBOM lookup failed}"
+		reason="${message}"
 	fi
 
 	if [ -z "${reason}" ]; then
-		trivy sbom \
-			--scanners vuln \
-			--show-suppressed \
-			--format json \
-			--output "${out_dir}/${tag}.json" \
-			"${sbom_dir}/sbom.cdx.json"
+		target=(sbom "${sbom_dir}/sbom.cdx.json")
 	else
 		echo "${tag}: ${reason}" | tee -a "${out_dir}/fallbacks.txt"
-		trivy image \
-			--image-src remote \
-			--scanners vuln \
-			--show-suppressed \
-			--format json \
-			--output "${out_dir}/${tag}.json" \
-			"${image_base}:${tag}"
+		target=(image --image-src remote "${image_base}:${tag}")
 	fi
+	trivy "${target[@]}" \
+		--scanners vuln \
+		--show-suppressed \
+		--format json \
+		--output "${out_dir}/${tag}.json"
 done
 
 (
