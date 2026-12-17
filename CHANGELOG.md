@@ -9,6 +9,7 @@
 - feat: The Security tab lists only findings this project can fix.
   A pinned issue lists the unfixed ones. (#205)
 - feat: Every current image tag is checked for vulnerabilities every day. (#206)
+- fix: npm in the image is updated to version 12, which closes 13 vulnerability alerts. (#208)
 
 ## 2026.12.16 (2026-12-16)
 
