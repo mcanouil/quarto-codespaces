@@ -17,6 +17,9 @@ permissions:
   contents: read
   packages: write
 
+env:
+  TRIVY_VERSION: v0.77.0
+
 jobs:
   check-feature-sync:
     runs-on: ubuntu-latest
@@ -155,6 +158,40 @@ jobs:
           path: /tmp/quarto-check-outputs/${{ matrix.QUARTO_VERSION }}.txt
           retention-days: 1
 
+      - name: Set up Trivy
+        if: github.event_name != 'pull_request'
+        uses: aquasecurity/setup-trivy@v0.3.1
+        with:
+          version: ${{ env.TRIVY_VERSION }}
+
+      - name: Write the SBOM of the pushed image
+        if: github.event_name != 'pull_request'
+        env:
+          IMAGE_TAG: ${{ matrix.QUARTO_VERSION }}-${{ matrix.ARCH }}
+          ARTIFACT_NAME: sbom-${{ matrix.QUARTO_VERSION }}-${{ matrix.ARCH }}
+          TRIVY_USERNAME: ${{ github.actor }}
+          TRIVY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          image="ghcr.io/${GITHUB_REPOSITORY}:${IMAGE_TAG}"
+          mkdir -p "sbom/${ARTIFACT_NAME}"
+          docker buildx imagetools inspect "${image}" --format '{{json .Manifest}}' \
+            | jq -r '.digest' > "sbom/${ARTIFACT_NAME}/digest.txt"
+          test -s "sbom/${ARTIFACT_NAME}/digest.txt"
+          trivy image \
+            --image-src remote \
+            --format cyclonedx \
+            --output "sbom/${ARTIFACT_NAME}/sbom.cdx.json" \
+            "${image}"
+
+      - name: Upload the SBOM
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: sbom-${{ matrix.QUARTO_VERSION }}-${{ matrix.ARCH }}
+          path: sbom/sbom-${{ matrix.QUARTO_VERSION }}-${{ matrix.ARCH }}
+          retention-days: 90
+
   merge:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -257,6 +294,7 @@ jobs:
       - name: Download quarto check outputs
         uses: actions/download-artifact@v8
         with:
+          pattern: quarto-check-*
           path: /tmp/quarto-check-outputs
 
       - name: Update documentation with quarto check outputs
@@ -452,6 +490,37 @@ jobs:
           platform: ${{ matrix.PLATFORM }}
           configFile: ${{ format('.devcontainer/quarto-{0}/devcontainer.json',
             matrix.QUARTO_VERSION) }}
+
+      - name: Set up Trivy
+        uses: aquasecurity/setup-trivy@v0.3.1
+        with:
+          version: ${{ env.TRIVY_VERSION }}
+
+      - name: Write the SBOM of the pushed image
+        env:
+          IMAGE_TAG: ${{ matrix.QUARTO_VERSION }}
+          ARTIFACT_NAME: sbom-${{ matrix.QUARTO_VERSION }}-amd64
+          TRIVY_USERNAME: ${{ github.actor }}
+          TRIVY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          image="ghcr.io/${GITHUB_REPOSITORY}:${IMAGE_TAG}"
+          mkdir -p "sbom/${ARTIFACT_NAME}"
+          docker buildx imagetools inspect "${image}" --format '{{json .Manifest}}' \
+            | jq -r '.digest' > "sbom/${ARTIFACT_NAME}/digest.txt"
+          test -s "sbom/${ARTIFACT_NAME}/digest.txt"
+          trivy image \
+            --image-src remote \
+            --format cyclonedx \
+            --output "sbom/${ARTIFACT_NAME}/sbom.cdx.json" \
+            "${image}"
+
+      - name: Upload the SBOM
+        uses: actions/upload-artifact@v7
+        with:
+          name: sbom-${{ matrix.QUARTO_VERSION }}-amd64
+          path: sbom/sbom-${{ matrix.QUARTO_VERSION }}-amd64
+          retention-days: 90
 
   clean:
     runs-on: ubuntu-latest
