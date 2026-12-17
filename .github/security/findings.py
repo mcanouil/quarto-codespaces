@@ -297,7 +297,7 @@ def merge(inputs: dict[str, dict]) -> list[Finding]:
 
 
 def merge_suppressed(inputs: dict[str, dict]) -> list[Finding]:
-    """Merge the findings that Trivy suppressed (``.trivyignore.yaml``)."""
+    """Merge the findings that Trivy suppressed (``.github/security/trivyignore.yaml``)."""
     return merge_entries(inputs, "ExperimentalModifiedFindings")
 
 
