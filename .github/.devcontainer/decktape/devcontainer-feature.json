@@ -1,6 +1,6 @@
 {
   "id": "decktape",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": "decktape",
   "description": "Install decktape, a tool for generating PDFs from web pages.",
   "options": {
