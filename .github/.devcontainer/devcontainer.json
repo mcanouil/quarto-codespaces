@@ -48,7 +48,7 @@
     },
     "ghcr.io/devcontainers/features/git:1": {
       "version": "latest",
-      "ppa": "false"
+      "ppa": "true"
     },
     "./rig": {
       "version": "latest",

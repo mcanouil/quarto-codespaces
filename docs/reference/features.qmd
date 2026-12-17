@@ -114,7 +114,7 @@ Because TinyTeX is installed outside Quarto's own tree, `quarto check` reports i
 | Feature | Configured with |
 | --- | --- |
 | `ghcr.io/devcontainers/features/common-utils:2` | Zsh, the remote user, `upgradePackages: true` |
-| `ghcr.io/devcontainers/features/git:1` | `latest`, no PPA |
+| `ghcr.io/devcontainers/features/git:1` | `latest`, from the git-core PPA |
 | `ghcr.io/rocker-org/devcontainer-features/quarto-cli:1` | version from the build matrix, with TinyTeX and Chromium installation disabled |
 | `ghcr.io/devcontainers/features/github-cli:1` | `latest` |
 
