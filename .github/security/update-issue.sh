@@ -57,18 +57,15 @@ else
 fi
 
 if [ -s "${critical_file}" ]; then
-  comment="$(mktemp)"
   {
     echo "New unfixed CRITICAL findings:"
     echo
     sed 's/^/- /' "${critical_file}"
     echo
     echo "Run: ${run_url}"
-  } >"${comment}"
-  gh issue comment "${number}" \
+  } | gh issue comment "${number}" \
     --repo "${GITHUB_REPOSITORY}" \
-    --body-file "${comment}"
-  rm -f "${comment}"
+    --body-file -
 fi
 
 # The $id is a GraphQL variable, not a shell expansion.

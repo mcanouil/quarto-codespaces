@@ -328,7 +328,7 @@ def build_sarif(findings: list[Finding]) -> dict:
         rules.setdefault(finding.cve, sarif_rule(finding))
     results = []
     for finding in selected:
-        level = "error" if finding.severity == "CRITICAL" else "warning"
+        level = sarif_level(finding.severity)
         message = (
             f"Package: {finding.package}\n"
             f"Installed version: {finding.version}\n"
@@ -371,6 +371,11 @@ def build_sarif(findings: list[Finding]) -> dict:
     }
 
 
+def sarif_level(severity: str) -> str:
+    """Return the SARIF level of a severity: ``error`` for CRITICAL, else ``warning``."""
+    return "error" if severity == "CRITICAL" else "warning"
+
+
 def sarif_rule(finding: Finding) -> dict:
     """Build the SARIF rule of one CVE."""
     title = finding.vuln.get("Title") or finding.cve
@@ -379,9 +384,7 @@ def sarif_rule(finding: Finding) -> dict:
         "name": finding.cve,
         "shortDescription": {"text": title},
         "fullDescription": {"text": finding.vuln.get("Description") or title},
-        "defaultConfiguration": {
-            "level": "error" if finding.severity == "CRITICAL" else "warning"
-        },
+        "defaultConfiguration": {"level": sarif_level(finding.severity)},
         "properties": {
             "security-severity": SECURITY_SEVERITY[finding.severity],
             "tags": ["security", finding.severity],
