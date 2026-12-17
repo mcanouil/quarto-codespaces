@@ -1,0 +1,6 @@
+vulnerabilities:
+  - id: CVE-2025-47273
+    purls:
+      - pkg:pypi/setuptools@70.3.0
+    statement: "pip lists setuptools 70.3.0 in its own SBOM file, but vendors only pkg_resources from it. The vulnerable setuptools.package_index module is not installed."
+    expired_at: 2027-06-17

@@ -39,6 +39,20 @@ def julia_vuln(target: str) -> dict:
     }
 
 
+def go_vuln() -> dict:
+    """Build a finding of the Go standard library, with no package path."""
+    return {
+        "VulnerabilityID": "CVE-2025-68121",
+        "PkgName": "stdlib",
+        "PkgPath": None,
+        "PkgIdentifier": {"PURL": "pkg:golang/stdlib@v1.23.8"},
+        "InstalledVersion": "v1.23.8",
+        "FixedVersion": "1.24.13, 1.25.7",
+        "Status": "fixed",
+        "Severity": "CRITICAL",
+    }
+
+
 def rule(glob: str, expires: str = "2027-12-17") -> dict:
     """Build one upstream-only rule."""
     return {
@@ -228,6 +242,47 @@ class ClassTests(unittest.TestCase):
     def test_rule_outside_allowed_folders_is_rejected(self) -> None:
         with self.assertRaises(findings.InputError):
             findings.validate_rules([rule("*/usr/lib/*")])
+
+    def test_shipped_rules_are_valid(self) -> None:
+        rules = json.loads((SECURITY_DIR / "upstream-only.json").read_text("utf-8"))
+        findings.validate_rules(rules["rules"])
+
+    def test_go_binary_finding_matches_esbuild_rule(self) -> None:
+        shipped = json.loads((SECURITY_DIR / "upstream-only.json").read_text("utf-8"))
+        report = {
+            "Results": [
+                {
+                    "Type": "gobinary",
+                    "Target": "opt/quarto/bin/tools/x86_64/esbuild",
+                    "Vulnerabilities": [go_vuln()],
+                },
+                {
+                    "Type": "gobinary",
+                    "Target": "usr/bin/gh",
+                    "Vulnerabilities": [go_vuln()],
+                },
+            ]
+        }
+        esbuild, gh = findings.iter_vulns(report, "Vulnerabilities")
+        self.assertEqual(
+            findings.classify(esbuild, shipped["rules"], TODAY), "upstream-only"
+        )
+        self.assertEqual(findings.classify(gh, shipped["rules"], TODAY), "fixable")
+
+    def test_npm_tar_finding_matches_tar_rule(self) -> None:
+        shipped = json.loads((SECURITY_DIR / "upstream-only.json").read_text("utf-8"))
+        tar = dict(
+            go_vuln(),
+            PkgPath="usr/lib/node_modules/npm/node_modules/tar/package.json",
+        )
+        other = dict(
+            go_vuln(),
+            PkgPath="usr/lib/node_modules/npm/node_modules/semver/package.json",
+        )
+        self.assertEqual(
+            findings.classify(tar, shipped["rules"], TODAY), "upstream-only"
+        )
+        self.assertEqual(findings.classify(other, shipped["rules"], TODAY), "fixable")
 
     def test_trivyignore_suppressed_not_in_sarif(self) -> None:
         run = CliRun({tag: load_fixture(tag) for tag in TAGS})
