@@ -27,7 +27,10 @@ mkdir -p "${out_dir}"
 : >"${out_dir}/skipped.txt"
 
 # Expected tags: each is also the image tag and the artifact name suffix.
-tags=(release-amd64 release-arm64 prerelease-amd64 prerelease-arm64)
+# The four fixed tags are always published, so a registry error on them stops
+# the script. A pinned version can be missing until its first build, so it is skipped.
+required_tags=(release-amd64 release-arm64 prerelease-amd64 prerelease-arm64)
+tags=("${required_tags[@]}")
 for dir in .devcontainer/quarto-*; do
 	version="${dir##*/quarto-}"
 	case "${version}" in
@@ -43,10 +46,9 @@ artifact_name() {
 	esac
 }
 
-# Print the registry digest of a tag, or nothing when the tag is not published.
 registry_digest() {
-	docker buildx imagetools inspect "${image_base}:$1" --format '{{json .Manifest}}' 2>/dev/null |
-		jq -r '.digest' || true
+	docker buildx imagetools inspect "${image_base}:$1" --format '{{json .Manifest}}' |
+		jq -r '.digest'
 }
 
 # Print the folder of the newest current SBOM of a tag, or nothing and return 1.
@@ -75,7 +77,11 @@ fetch_sbom() {
 
 scanned=()
 for tag in "${tags[@]}"; do
-	current="$(registry_digest "${tag}")"
+	if [[ " ${required_tags[*]} " == *" ${tag} "* ]]; then
+		current="$(registry_digest "${tag}")"
+	else
+		current="$(registry_digest "${tag}" || true)"
+	fi
 	if [ -z "${current}" ]; then
 		echo "${tag}: not in the registry, skipped" | tee -a "${out_dir}/skipped.txt"
 		continue
@@ -105,11 +111,6 @@ for tag in "${tags[@]}"; do
 		--format json \
 		--output "${out_dir}/${tag}.json"
 done
-
-if [ "${#scanned[@]}" -eq 0 ]; then
-	echo "No expected tag is in the registry; check the registry login." >&2
-	exit 1
-fi
 
 (
 	IFS=,
