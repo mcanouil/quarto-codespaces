@@ -93,11 +93,22 @@ It uploads that result as a separate code scanning category.
 
 The file `.github/security/upstream-only.json` lists the upstream-only rules.
 Each rule has an `id`, a `glob` for the file path, a `statement` that gives the reason, and an `expires` date.
-The current rules cover the `docs`, `test` and `benchmark` folders under `.julia/juliaup` and `.julia/packages`.
+The current rules cover:
+
+- the `docs`, `test` and `benchmark` folders under `.julia/juliaup` and `.julia/packages`;
+- the `esbuild` binary that Quarto bundles, which carries the Go standard library of the Go version that built it;
+- the `tar` package that npm bundles.
+
+The last two run when Quarto renders or npm installs, so their rules expire after six months and three months.
+A finding that a rule covers stays in the run summary and the inventory.
+
+The file `.github/security/trivyignore.yaml` holds the findings that Trivy itself suppresses.
+It covers one false positive: pip lists `setuptools` 70.3.0 in its own SBOM file but ships only `pkg_resources` from it.
 
 To add a rule:
 
 1. Add an entry to `rules` with a `statement` that explains why nobody can act on the finding.
+   The glob must match one of the allowed paths in `ALLOWED_RULE_GLOB` in `findings.py`.
 2. Set `expires` to a date that is at most one year away.
 3. Run `python3 -m unittest discover -s .github/security/tests`.
 

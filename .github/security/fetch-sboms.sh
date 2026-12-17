@@ -107,6 +107,7 @@ for tag in "${tags[@]}"; do
 	fi
 	trivy "${target[@]}" \
 		--scanners vuln \
+		--ignorefile .github/security/trivyignore.yaml \
 		--show-suppressed \
 		--format json \
 		--output "${out_dir}/${tag}.json"

@@ -41,7 +41,11 @@ SECURITY_SEVERITY = {"CRITICAL": "9.5", "HIGH": "8.0"}
 MAX_SARIF_RESULTS = 5000
 MAX_ISSUE_BODY = 65536
 ISSUE_BODY_MARGIN = 1024
-ALLOWED_RULE_GLOB = re.compile(r"\.julia/(juliaup|packages)/.*/(docs|test|benchmark)/")
+ALLOWED_RULE_GLOB = re.compile(
+    r"\.julia/(juliaup|packages)/.*/(docs|test|benchmark)/"
+    r"|^opt/quarto/bin/tools/\*/esbuild$"
+    r"|^usr/lib/node_modules/npm/node_modules/tar/package\.json$"
+)
 PATH_NORMALISATION = (
     (re.compile(r"julia-\d+(\.\d+)*\+\d+\.[a-z0-9_]+\.linux\.gnu"), "julia-VERSION"),
     (re.compile(r"(\.julia/packages/[^/]+)/[^/]+/"), r"\1/SLUG/"),
@@ -133,8 +137,8 @@ def finding_path(vuln: dict) -> str:
     """Return the normalised path of a finding.
 
     Args:
-        vuln: A Trivy finding. For Julia results, merge() copies the result
-            ``Target`` (the ``Manifest.toml`` path) into the finding.
+        vuln: A Trivy finding. For Julia and Go binary results, merge() copies the
+            result ``Target`` (the manifest or binary path) into the finding.
 
     Returns:
         The normalised ``PkgPath``, else the normalised ``Target``, else an
@@ -175,7 +179,8 @@ def validate_rules(rules: list[dict]) -> list[dict]:
     Each rule needs ``id``, ``glob``, ``statement`` and ``expires`` (ISO date).
     The glob uses ``fnmatch`` syntax, where ``*`` also matches ``/``.
     It must point at a ``docs``, ``test`` or ``benchmark`` folder under
-    ``.julia/juliaup`` or ``.julia/packages``.
+    ``.julia/juliaup`` or ``.julia/packages``, at the esbuild binary that
+    Quarto bundles, or at the ``tar`` package that npm bundles.
 
     Args:
         rules: The rules, as read from the rules file.
@@ -200,7 +205,8 @@ def validate_rules(rules: list[dict]) -> list[dict]:
         if not ALLOWED_RULE_GLOB.search(rule["glob"]):
             raise InputError(
                 f"Rule {rule['id']}: glob {rule['glob']!r} must point at a docs, "
-                "test or benchmark folder under .julia/juliaup or .julia/packages."
+                "test or benchmark folder under .julia/juliaup or .julia/packages, "
+                "at the esbuild binary of Quarto, or at the tar package of npm."
             )
     return rules
 
@@ -244,11 +250,11 @@ def iter_vulns(report: dict, entry: str) -> Iterable[dict]:
             ``"ExperimentalModifiedFindings"`` for suppressed findings.
 
     Yields:
-        Each finding, with ``Target`` set for Julia results. Suppressed
+        Each finding, with ``Target`` set for Julia and Go binary results. Suppressed
         findings also carry ``SuppressionStatement`` and ``SuppressionSource``.
     """
     for result in report.get("Results") or []:
-        is_julia = result.get("Type") == "julia"
+        has_target_path = result.get("Type") in ("julia", "gobinary")
         for item in result.get(entry) or []:
             if entry == "ExperimentalModifiedFindings":
                 if item.get("Type") != "vulnerability":
@@ -260,7 +266,7 @@ def iter_vulns(report: dict, entry: str) -> Iterable[dict]:
                 )
             else:
                 vuln = dict(item)
-            if is_julia:
+            if has_target_path:
                 vuln["Target"] = result.get("Target") or ""
             yield vuln
 
@@ -291,7 +297,7 @@ def merge(inputs: dict[str, dict]) -> list[Finding]:
 
 
 def merge_suppressed(inputs: dict[str, dict]) -> list[Finding]:
-    """Merge the findings that Trivy suppressed (``.trivyignore.yaml``)."""
+    """Merge the findings that Trivy suppressed (``.github/security/trivyignore.yaml``)."""
     return merge_entries(inputs, "ExperimentalModifiedFindings")
 
 

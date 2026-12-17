@@ -35,6 +35,18 @@
       "glob": "*/.julia/packages/*/benchmark/*",
       "statement": "Manifest of a benchmark project of an installed Julia package; it ships inside the package source and is not loaded at run time.",
       "expires": "2027-12-17"
+    },
+    {
+      "id": "quarto-esbuild",
+      "glob": "opt/quarto/bin/tools/*/esbuild",
+      "statement": "Go standard library inside the esbuild binary that Quarto bundles. Quarto runs esbuild when it renders, and only a Quarto release with an esbuild built on a newer Go can fix it. The pinned 1.8 and 1.9 images stop at Quarto 1.8.27 and 1.9.38.",
+      "expires": "2027-06-17"
+    },
+    {
+      "id": "npm-tar",
+      "glob": "usr/lib/node_modules/npm/node_modules/tar/package.json",
+      "statement": "The tar package that npm bundles. npm runs it when it installs packages, and no npm release bundles tar 8 yet, which fixes most of these findings.",
+      "expires": "2027-03-17"
     }
   ]
 }
