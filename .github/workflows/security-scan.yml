@@ -65,7 +65,8 @@ jobs:
           set -euo pipefail
           mkdir -p previous
           run_id="$(gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?name=security-inventory&per_page=1" \
-            --jq '.artifacts[] | select(.expired | not) | .workflow_run.id' | head -n 1)"
+            --jq '.artifacts[] | select(.expired | not) | .workflow_run.id' | head -n 1)" \
+            || run_id=""
           if [ -z "${run_id}" ]; then
             echo "No previous inventory found."
             exit 0
