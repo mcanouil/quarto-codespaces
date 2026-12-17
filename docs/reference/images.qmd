@@ -62,9 +62,41 @@ After each publishing build, the workflow runs `quarto check` inside the fresh i
 
 ## Security scanning
 
-The `Security: Docker Image Scan` workflow runs after each successful build, and on demand.
-It pulls the published `release` image and runs [Trivy](https://trivy.dev/) with the vulnerability and secret scanners at `CRITICAL`, `HIGH`, and `MEDIUM` severity.
-Results are uploaded as SARIF to the repository's [code scanning alerts](https://github.com/mcanouil/quarto-codespaces/security/code-scanning) and kept as a workflow artifact for 30 days.
+The `Security: Docker Image Scan` workflow runs after each scheduled, release or manual build, and on demand.
+It scans the published `release` image with [Trivy](https://trivy.dev/) and sorts every finding into one of three classes.
+
+| Class | Meaning | Where it goes |
+| --- | --- | --- |
+| Fixable | A fix version exists and this repository controls the version. | The [code scanning alerts](https://github.com/mcanouil/quarto-codespaces/security/code-scanning), for `CRITICAL` and `HIGH` severity. |
+| Upstream-only | A fix version exists, but the package ships inside another project and is not run. | The run summary and the inventory. |
+| Unfixed | No fix version exists. | A pinned issue titled "Security status: unfixed findings", the run summary and the inventory. |
+
+A finding that is in the `release` image once appears as one alert.
+The key of an alert is the CVE, the package, the installed version and the file path, with version numbers removed from Julia paths.
+A Julia update therefore does not close and reopen alerts.
+
+Each run uploads the `security-inventory` artifact for 90 days.
+It holds the raw Trivy output, `inventory.json` with every finding and its class, and the summary.
+The next run reads the previous inventory to find new findings.
+If a new `CRITICAL` finding has no fix, the workflow comments on the pinned issue.
+
+The workflow also scans the image for secrets.
+It uploads that result as a separate code scanning category.
+
+### Upstream-only rules
+
+The file `.github/security/upstream-only.json` lists the upstream-only rules.
+Each rule has an `id`, a `glob` for the file path, a `statement` that gives the reason, and an `expires` date.
+The current rules cover the `docs`, `test` and `benchmark` folders under `.julia/juliaup` and `.julia/packages`.
+
+To add a rule:
+
+1. Add an entry to `rules` with a `statement` that explains why nobody can act on the finding.
+2. Set `expires` to a date that is at most one year away.
+3. Run `python3 -m unittest discover -s .github/security/tests`.
+
+An expired rule stops filtering.
+The run summary then lists it, so that someone reviews it again.
 
 ## Provenance
 

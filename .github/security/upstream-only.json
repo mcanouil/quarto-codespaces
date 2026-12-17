@@ -1,0 +1,40 @@
+{
+  "rules": [
+    {
+      "id": "juliaup-docs",
+      "glob": "*/.julia/juliaup/*/docs/*",
+      "statement": "Manifest of the documentation build of Julia or one of its standard libraries; it ships inside the Julia release and is not loaded at run time.",
+      "expires": "2027-12-17"
+    },
+    {
+      "id": "juliaup-test",
+      "glob": "*/.julia/juliaup/*/test/*",
+      "statement": "Manifest of a test project of Julia or one of its standard libraries; it ships inside the Julia release and is not loaded at run time.",
+      "expires": "2027-12-17"
+    },
+    {
+      "id": "juliaup-benchmark",
+      "glob": "*/.julia/juliaup/*/benchmark/*",
+      "statement": "Manifest of a benchmark project of a Julia standard library; it ships inside the Julia release and is not loaded at run time.",
+      "expires": "2027-12-17"
+    },
+    {
+      "id": "packages-docs",
+      "glob": "*/.julia/packages/*/docs/*",
+      "statement": "Manifest of the documentation build of an installed Julia package; it ships inside the package source and is not loaded at run time.",
+      "expires": "2027-12-17"
+    },
+    {
+      "id": "packages-test",
+      "glob": "*/.julia/packages/*/test/*",
+      "statement": "Manifest of a test project of an installed Julia package; it ships inside the package source and is not loaded at run time.",
+      "expires": "2027-12-17"
+    },
+    {
+      "id": "packages-benchmark",
+      "glob": "*/.julia/packages/*/benchmark/*",
+      "statement": "Manifest of a benchmark project of an installed Julia package; it ships inside the package source and is not loaded at run time.",
+      "expires": "2027-12-17"
+    }
+  ]
+}

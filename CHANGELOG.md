@@ -6,6 +6,8 @@
   Features clear their caches as they install, and Git comes from the PPA.
   The default Codespace no longer reinstalls Quarto, so it starts faster. (#204)
 - fix: Dated tags such as `release-<YYYYMMDDHHMM>` keep resolving. (#204)
+- feat: The Security tab lists only findings this project can fix.
+  A pinned issue lists the unfixed ones. (#205)
 
 ## 2026.12.16 (2026-12-16)
 
