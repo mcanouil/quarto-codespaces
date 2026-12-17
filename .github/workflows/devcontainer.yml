@@ -92,7 +92,10 @@ jobs:
         id: devcontainer-ci
         uses: devcontainers/ci@v0.3
         with:
-          imageTag: ${{ matrix.QUARTO_VERSION }}-${{ matrix.ARCH }}
+          # The run ID tag keeps each per-architecture image tagged after the
+          # next build moves the plain tag, so the clean job's untagged-only
+          # deletion leaves the dated multi-architecture tags intact.
+          imageTag: ${{ matrix.QUARTO_VERSION }}-${{ matrix.ARCH }},${{ matrix.QUARTO_VERSION }}-${{ matrix.ARCH }}-${{ github.run_id }}
           subFolder: .github
           imageName: ghcr.io/${{ github.repository }}
           noCache: ${{ github.event_name != 'pull_request' }}
