@@ -2,8 +2,10 @@
 
 ## Unreleased
 
-- perf: The image is about 240 MB smaller to download, because each feature now clears its caches as it installs and Git comes from the git-core PPA. The default Codespace no longer reinstalls Quarto, so it starts faster. (#204)
-- fix: Dated image tags such as `release-<YYYYMMDDHHMM>` keep resolving after later builds. (#204)
+- perf: The image is about 240 MB smaller to download.
+  Features clear their caches as they install, and Git comes from the PPA.
+  The default Codespace no longer reinstalls Quarto, so it starts faster. (#204)
+- fix: Dated tags such as `release-<YYYYMMDDHHMM>` keep resolving. (#204)
 
 ## 2026.12.16 (2026-12-16)
 
