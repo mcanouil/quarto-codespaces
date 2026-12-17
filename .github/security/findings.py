@@ -46,6 +46,7 @@ PATH_NORMALISATION = (
     (re.compile(r"julia-\d+(\.\d+)*\+\d+\.[a-z0-9_]+\.linux\.gnu"), "julia-VERSION"),
     (re.compile(r"(\.julia/packages/[^/]+)/[^/]+/"), r"\1/SLUG/"),
     (re.compile(r"(stdlib/)v\d+\.\d+/"), r"\1vMAJOR.MINOR/"),
+    (re.compile(r"(\.julia/environments/)v\d+\.\d+/"), r"\1vMAJOR.MINOR/"),
 )
 
 EXIT_INPUT_ERROR = 1

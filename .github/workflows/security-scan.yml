@@ -117,7 +117,6 @@ jobs:
 
       - name: Upload inventory
         uses: actions/upload-artifact@v7
-        if: always()
         with:
           name: security-inventory
           path: |

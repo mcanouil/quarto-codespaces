@@ -123,6 +123,11 @@ class KeyTests(unittest.TestCase):
         self.assertEqual(findings.finding_key(old_pkg), findings.finding_key(new_pkg))
         self.assertNotEqual(findings.finding_key(old), findings.finding_key(old_pkg))
 
+    def test_key_ignores_julia_environment_version(self) -> None:
+        old = julia_vuln("home/vscode/.julia/environments/v1.13/Manifest.toml")
+        new = julia_vuln("home/vscode/.julia/environments/v1.14/Manifest.toml")
+        self.assertEqual(findings.finding_key(old), findings.finding_key(new))
+
     def test_key_keeps_installed_version(self) -> None:
         vuln = julia_vuln("home/vscode/.julia/packages/A/abcde/docs/Manifest.toml")
         bumped = dict(vuln, InstalledVersion="2.7.3+0")
