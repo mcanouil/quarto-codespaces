@@ -85,6 +85,9 @@ else
   echo "(!) Skipping R, Python, and Julia dependencies for ${architecture} architecture"
 fi
 
+USER_HOME="$(getent passwd "${USERNAME}" | cut -d: -f6)"
+rm -rf "${USER_HOME}/.cache/rig" "${USER_HOME}/.julia/logs" /root/.cache/rig /root/.cache/pip
+
 apt-get clean && rm -rf /var/lib/apt/lists/*
 
 echo "Done!"

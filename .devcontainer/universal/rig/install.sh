@@ -64,6 +64,7 @@ check_rig_version() {
 install_rig "${VERSION}"
 check_rig_version
 rig add "${R_VERSION}" --without-pak
+rm -rf /tmp/rig-* /root/.cache/rig
 
 apt-get clean && rm -rf /var/lib/apt/lists/*
 

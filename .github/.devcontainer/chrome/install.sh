@@ -66,6 +66,11 @@ else
   install_chromium_arm64
 fi
 
+if command -v npm >/dev/null 2>&1; then
+  npm cache clean --force
+fi
+rm -rf /root/.npm /tmp/node-compile-cache
+
 apt-get clean && rm -rf /var/lib/apt/lists/*
 
 echo "Done!"

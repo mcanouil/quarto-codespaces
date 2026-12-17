@@ -39,6 +39,11 @@ install_decktape() {
 
 install_decktape "${VERSION}"
 
+if command -v npm >/dev/null 2>&1; then
+  npm cache clean --force
+fi
+rm -rf /root/.npm /tmp/node-compile-cache
+
 apt-get clean && rm -rf /var/lib/apt/lists/*
 
 echo "Done!"

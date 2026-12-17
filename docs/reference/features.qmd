@@ -4,9 +4,10 @@ subtitle: "The features this repository builds, and the upstream ones they pull 
 ---
 
 The [container images](images.qmd) are assembled from Dev Container features rather than a hand-written Dockerfile.
-Seven of them are local to this repository, under `.github/.devcontainer/`, and the rest come from upstream registries.
+Six of them are local to this repository, under `.github/.devcontainer/`, and the rest come from upstream registries.
 
-They are ordered through `installsAfter`, so the graph resolves to: common utilities and Git, then rig and R, then the language runtimes and their packages, then `uv`, Chrome, Decktape, the Quarto CLI, TinyTeX, the GitHub CLI, and finally the cleanup pass.
+They are ordered through `installsAfter`, so the graph resolves to: common utilities and Git, then rig and R, then the language runtimes and their packages, then `uv`, Chrome, Decktape, the Quarto CLI, TinyTeX, and the GitHub CLI.
+Each local feature deletes its download caches and temporary files in the same step as its install, so they never reach an image layer.
 
 ## Local features
 
@@ -105,12 +106,6 @@ Installs [TinyTeX](https://github.com/rstudio/tinytex) into `/opt/tinytex` from 
 It also runs `tlmgr init-usertree` for that user.
 
 Because TinyTeX is installed outside Quarto's own tree, `quarto check` reports it as `(external install)`.
-
-### `cleanup`
-
-Runs last and reclaims space before the image is committed: user caches (`.cache`, `.npm`, `.R`, `.julia/logs`, `.julia/compiled`, Yarn, Trash), `/tmp`, apt lists, and the `pip`, `uv`, and `npm` caches, plus the TinyTeX package database backups.
-
-It has no options and is safe to omit; leaving it out only makes the image larger.
 
 ## Upstream features
 
