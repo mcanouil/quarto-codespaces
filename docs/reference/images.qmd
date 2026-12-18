@@ -76,11 +76,6 @@ A finding that is in several tags appears as one alert.
 The key of an alert is the CVE, the package, the installed version and the file path, with version numbers removed from Julia paths.
 A Julia update therefore does not close and reopen alerts.
 
-Each publishing build stores a software bill of materials (SBOM) for its image, in the `sbom-<tag>` artifact for 90 days.
-The daily scan reads these SBOMs, so it does not pull the images.
-If a tag has no SBOM, or the SBOM does not match the digest of the image in the registry, the workflow scans the image directly.
-The run summary lists these tags under "Images scanned directly".
-
 Each run uploads the `security-inventory` artifact for 90 days.
 It holds the raw Trivy output, `inventory.json` with every finding and its class, and the summary.
 The next run reads the previous inventory to find new findings.

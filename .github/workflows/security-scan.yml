@@ -56,22 +56,12 @@ jobs:
       - name: Scan every tag
         id: scan
         env:
-          GH_TOKEN: ${{ github.token }}
           TRIVY_USERNAME: ${{ github.actor }}
           TRIVY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          .github/security/fetch-sboms.sh scan
+          .github/security/scan-tags.sh scan
           echo "tags=$(cat scan/tags.txt)" >>"${GITHUB_OUTPUT}"
-          if [ -s scan/fallbacks.txt ]; then
-            {
-              echo "### Images scanned directly"
-              echo
-              echo "These tags had no current SBOM."
-              echo
-              sed 's/^/- /' scan/fallbacks.txt
-            } >>"${GITHUB_STEP_SUMMARY}"
-          fi
           if [ -s scan/skipped.txt ]; then
             {
               echo "### Tags not in the registry"
