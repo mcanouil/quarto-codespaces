@@ -22,7 +22,7 @@ Edit the surrounding prose freely, but leave the `QUARTO_CHECK_*` comment marker
 <!-- QUARTO_CHECK_RELEASE_START -->
 
 ```txt
-Quarto 1.11.9
+Quarto 1.11.10
 [✓] Checking environment information...
       Quarto cache location: /home/vscode/.cache/quarto
       Project: none found (single-file mode)
@@ -33,7 +33,7 @@ Quarto 1.11.9
       Typst version 0.15.1: OK
 [✓] Checking versions of quarto dependencies......OK
 [✓] Checking Quarto installation......OK
-      Version: 1.11.9
+      Version: 1.11.10
       Path: /opt/quarto/bin
 
 [✓] Checking tools....................OK
@@ -58,8 +58,8 @@ Quarto 1.11.9
       LibPaths:
         - /home/vscode/R/x86_64-pc-linux-gnu-library/4.6
         - /opt/R/4.6.2/lib/R/library
-      knitr: 1.52
-      rmarkdown: 2.32
+      knitr: 1.53
+      rmarkdown: 2.33
 
 (|) Checking Knitr engine render......[✓] Checking Knitr engine render......OK
 
@@ -80,7 +80,7 @@ Quarto 1.11.9
 
 <!-- QUARTO_CHECK_RELEASE_BUILD_URL_START -->
 
-[View build log](https://github.com/mcanouil/quarto-codespaces/actions/runs/50589655484)
+[View build log](https://github.com/mcanouil/quarto-codespaces/actions/runs/52110426775)
 
 <!-- QUARTO_CHECK_RELEASE_BUILD_URL_END -->
 
@@ -89,7 +89,7 @@ Quarto 1.11.9
 <!-- QUARTO_CHECK_PRERELEASE_START -->
 
 ```txt
-Quarto 1.12.3
+Quarto 1.12.4
 [✓] Checking environment information...
       Quarto cache location: /home/vscode/.cache/quarto
       Project: none found (single-file mode)
@@ -100,7 +100,7 @@ Quarto 1.12.3
       Typst version 0.15.1: OK
 [✓] Checking versions of quarto dependencies......OK
 [✓] Checking Quarto installation......OK
-      Version: 1.12.3
+      Version: 1.12.4
       Path: /opt/quarto/bin
 
 (|) Checking tools....................[✓] Checking tools....................OK
@@ -125,8 +125,8 @@ Quarto 1.12.3
       LibPaths:
         - /home/vscode/R/x86_64-pc-linux-gnu-library/4.6
         - /opt/R/4.6.2/lib/R/library
-      knitr: 1.52
-      rmarkdown: 2.32
+      knitr: 1.53
+      rmarkdown: 2.33
 
 (|) Checking Knitr engine render......[✓] Checking Knitr engine render......OK
 
@@ -147,7 +147,7 @@ Quarto 1.12.3
 
 <!-- QUARTO_CHECK_PRERELEASE_BUILD_URL_START -->
 
-[View build log](https://github.com/mcanouil/quarto-codespaces/actions/runs/50589655484)
+[View build log](https://github.com/mcanouil/quarto-codespaces/actions/runs/52110426775)
 
 <!-- QUARTO_CHECK_PRERELEASE_BUILD_URL_END -->
 
