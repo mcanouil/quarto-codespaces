@@ -17,7 +17,8 @@ The default configuration is `.devcontainer/devcontainer.json`, which pulls the 
 
 ## Choose a different configuration
 
-The repository provides configurations for the universal base image, the Quarto prerelease, and every Quarto minor version, []{.version-range}.
+The repository provides configurations for the universal base image, the Quarto prerelease, and every Quarto 1 minor version, []{.version-range}.
+An experimental configuration adds [Quarto 2](../reference/images.qmd#quarto-2).
 They are listed in full on the [configurations](../reference/configurations.qmd) page.
 
 ### From a URL

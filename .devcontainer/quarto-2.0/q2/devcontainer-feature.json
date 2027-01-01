@@ -1,0 +1,24 @@
+{
+  "id": "q2",
+  "version": "1.0.0",
+  "name": "Quarto 2 (q2)",
+  "description": "Install q2, the experimental Quarto 2 CLI, with the Pandoc and Typst binaries it needs.",
+  "options": {
+    "version": {
+      "default": "2.0",
+      "description": "Minor version, to install its newest release, or an exact release number.",
+      "proposals": ["2.0"],
+      "type": "string"
+    },
+    "pandocVersion": {
+      "default": "latest",
+      "description": "Pandoc release to install. q2 needs 3.13 or later.",
+      "proposals": ["latest"],
+      "type": "string"
+    }
+  },
+  "installsAfter": [
+    "ghcr.io/devcontainers/features/common-utils",
+    "ghcr.io/rocker-org/devcontainer-features/quarto-cli"
+  ]
+}

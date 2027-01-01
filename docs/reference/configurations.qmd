@@ -16,6 +16,8 @@ This table is generated from `.devcontainer/` when the site is rendered.
 
 The default configuration uses the Quarto release that is already in the prebuilt image.
 The prerelease and version-pinned configurations are the same file with the `quarto-cli` Dev Container feature added, and one value changed: its `version`.
+The 2.0 configuration uses the local [`q2`](features.qmd#q2) feature in place of `quarto-cli`, and is experimental.
+See [Quarto 2](images.qmd#quarto-2) for what it contains.
 They all start from the prebuilt image, so switching between them costs a feature reinstall rather than a full image build.
 
 ## The default configuration

@@ -2,14 +2,16 @@
 
 ## Unreleased
 
-- perf: The image is about 240 MB smaller to download.
-  Features clear their caches as they install, and Git comes from the PPA.
-  The default Codespace no longer reinstalls Quarto, so it starts faster. (#204)
-- fix: Dated tags such as `release-<YYYYMMDDHHMM>` keep resolving. (#204)
 - feat: The Security tab lists only findings this project can fix.
   A pinned issue lists the unfixed ones. (#205)
 - feat: Every current image tag is checked for vulnerabilities every day. (#206)
+- feat: A new experimental `2.0` image and configuration let you try Quarto 2.
+  The `q2` command runs Quarto 2, and `quarto` stays on Quarto 1. (#214)
+- fix: Dated tags such as `release-<YYYYMMDDHHMM>` keep resolving. (#204)
 - fix: npm in the image is updated to version 12, which closes 13 vulnerability alerts. (#208)
+- perf: The image is about 240 MB smaller to download.
+  Features clear their caches as they install, and Git comes from the PPA.
+  The default Codespace no longer reinstalls Quarto, so it starts faster. (#204)
 
 ## 2026.12.16 (2026-12-16)
 

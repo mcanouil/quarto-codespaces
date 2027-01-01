@@ -20,6 +20,7 @@ docker pull ghcr.io/mcanouil/quarto-codespaces:latest
 | `prerelease`, `prerelease-noble` | prerelease | `amd64`, `arm64` |
 | []{.version-range} | that minor version | `amd64` |
 | []{.version-range suffix="-noble"} | that minor version | `amd64` |
+| `2.0`, `2.0-noble` | Quarto 2 as `q2` (experimental), and the stable release | `amd64` |
 | `release-<build>`, `prerelease-<build>`, `<version>-<build>` | as above, pinned | as above |
 
 :::
@@ -37,14 +38,35 @@ Use `latest` to always get the current stable toolchain, and a build-metadata ta
 - **Trying things out, workshops**: `latest`.
 - **Testing against an upcoming Quarto**: `prerelease`.
 - **Reproducing a version-specific bug**: the matching `1.x` tag.
+- **Trying Quarto 2**: `2.0`.
 - **Reproducible builds and CI**: a `-<build>` tag.
+
+### Quarto 2 {#quarto-2}
+
+The `2.0` image is experimental, because Quarto 2 is not ready for production use.
+It contains two commands:
+
+- `q2` is the newest 2.0 release of [Quarto 2](https://github.com/quarto-dev/q2).
+- `quarto` is the Quarto 1 release of the `latest` image.
+
+The Quarto extension of the editor uses `quarto`, so its preview shows the output of Quarto 1.
+To use Quarto 2, run `q2` in the terminal:
+
+```sh
+q2 preview document.qmd
+```
+
+`q2` has two limits in this image:
+
+- It does not run Julia cells.
+- It does not create PDF files with LaTeX. Use `--to typst` to create a PDF file.
 
 ## Architectures
 
 `release` and `prerelease` are built on native runners, `ubuntu-latest` for `linux/amd64` and `ubuntu-24.04-arm` for `linux/arm64`, then combined into a multi-architecture manifest.
 Docker picks the right one automatically, so Apple Silicon and ARM servers run natively.
 
-The version-pinned images ([]{.version-range}) are `linux/amd64` only.
+The version-pinned images ([]{.version-range}, and `2.0`) are `linux/amd64` only.
 They still run on ARM hosts through emulation, more slowly.
 
 ## Build schedule
@@ -59,6 +81,9 @@ The `Build: Docker Images` workflow runs:
 Scheduled rebuilds mean the image tracks upstream security updates for R, Python, Julia, TinyTeX, and Chromium without waiting for a release.
 
 After each publishing build, the workflow runs `quarto check` inside the fresh image and commits the transcript to [Quarto check output](quarto-check.qmd), then deletes untagged package versions from the registry.
+
+`q2` does not have a `check` command yet.
+The workflow renders test documents with `q2` instead, and publishes the `2.0` tags only if all of them render.
 
 ## Security scanning
 

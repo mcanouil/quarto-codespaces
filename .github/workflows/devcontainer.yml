@@ -403,6 +403,8 @@ jobs:
     needs:
       - "list-versions"
 
+    continue-on-error: ${{ startsWith(matrix.QUARTO_VERSION, '2.') }}
+
     strategy:
       matrix:
         PLATFORM:
@@ -453,6 +455,16 @@ jobs:
           platform: ${{ matrix.PLATFORM }}
           configFile: ${{ format('.devcontainer/quarto-{0}/devcontainer.json',
             matrix.QUARTO_VERSION) }}
+          runCmd: ${{ startsWith(matrix.QUARTO_VERSION, '2.') && 'bash .github/q2-check.sh' || '' }}
+
+      - name: Report a failed Quarto 2 build
+        if: ${{ failure() && startsWith(matrix.QUARTO_VERSION, '2.') }}
+        env:
+          QUARTO_VERSION: ${{ matrix.QUARTO_VERSION }}
+        run: |
+          MESSAGE="The Quarto ${QUARTO_VERSION} image failed to build or render, so its tags were not updated."
+          echo "::warning::${MESSAGE}"
+          echo "${MESSAGE}" >> "${GITHUB_STEP_SUMMARY}"
 
   clean:
     runs-on: ubuntu-latest

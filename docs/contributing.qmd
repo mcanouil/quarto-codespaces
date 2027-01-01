@@ -14,6 +14,7 @@ Open an [issue](https://github.com/mcanouil/quarto-codespaces/issues) for a bug 
 | --- | --- |
 | `.devcontainer/` | The consumer-facing [configurations](reference/configurations.qmd). |
 | `.devcontainer/universal/` | The universal configuration and its vendored copies of two features. |
+| `.devcontainer/quarto-2.0/` | The Quarto 2 configuration and its `q2` feature. |
 | `.github/.devcontainer/` | The build recipe and the six local [Dev Container features](reference/features.qmd). |
 | `.github/workflows/` | Image builds, security scanning, release, and documentation deployment. |
 | `docs/` | This website. |
@@ -30,6 +31,16 @@ The `check-feature-sync` job runs `diff -r` on both pairs and fails the build if
 
 Opening a pull request builds the release and prerelease images on both architectures and runs `quarto check` inside them, without publishing anything.
 The check output lands in the workflow run summary.
+
+A pull request does not build the version-pinned images.
+If you change the 2.0 configuration, build it on your computer and run its render check:
+
+```sh
+devcontainer build --workspace-folder . \
+  --config .devcontainer/quarto-2.0/devcontainer.json --image-name quarto-2.0
+docker run --rm -u vscode -v "$PWD:/workspace:ro" quarto-2.0 \
+  bash /workspace/.github/q2-check.sh
+```
 
 ## Changing the documentation
 

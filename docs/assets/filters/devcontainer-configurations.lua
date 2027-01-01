@@ -12,8 +12,8 @@
 ---
 ---   - `::: {#devcontainer-configurations}`, replaced by the configuration
 ---     table;
----   - `[]{.version-range}`, replaced by "`<first>` … `<last>`";
----   - `[]{.version-latest}`, replaced by the highest version.
+---   - `[]{.version-range}`, replaced by "`<first>` … `<last>`" for Quarto 1;
+---   - `[]{.version-latest}`, replaced by the highest Quarto 1 version.
 ---
 --- Both spans accept a `suffix` attribute, appended inside the code spans, so
 --- `[]{.version-range suffix="-noble"}` renders "`1.0-noble` … `1.10-noble`".
@@ -79,6 +79,12 @@ local function pinned_versions()
   return versions
 end
 
+--- @param version string The version, as `<major>.<minor>`
+--- @return boolean
+local function is_quarto_1(version)
+  return version:match("^1%.") ~= nil
+end
+
 local function row(path, name, image, quarto_version)
   return string.format("| `%s` | %s | %s | %s |", path, name, image, quarto_version)
 end
@@ -96,13 +102,14 @@ local function configuration_table()
     row(".devcontainer/quarto-prerelease/devcontainer.json", "Pre-release", IMAGE, "`prerelease`"),
   }
   for _, version in ipairs(versions) do
+    local quarto_1 = is_quarto_1(version)
     table.insert(
       rows,
       row(
         string.format(".devcontainer/quarto-%s/devcontainer.json", version),
-        version,
+        quarto_1 and version or version .. " (experimental)",
         IMAGE,
-        string.format("`%s`", version)
+        string.format(quarto_1 and "`%s`" or "`%s` as `q2`, and `release`", version)
       )
     )
   end
@@ -132,7 +139,7 @@ function Span(span)
     return nil
   end
 
-  local versions = pinned_versions()
+  local versions = pandoc.List(pinned_versions()):filter(is_quarto_1)
   if #versions == 0 then
     return nil
   end
