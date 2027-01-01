@@ -5,6 +5,7 @@ subtitle: "The features this repository builds, and the upstream ones they pull 
 
 The [container images](images.qmd) are assembled from Dev Container features rather than a hand-written Dockerfile.
 Six of them are local to this repository, under `.github/.devcontainer/`, and the rest come from upstream registries.
+The 2.0 configuration adds one more local feature, [`q2`](#q2).
 
 They are ordered through `installsAfter`, so the graph resolves to: common utilities and Git, then rig and R, then the language runtimes and their packages, then `uv`, Chrome, Decktape, the Quarto CLI, TinyTeX, and the GitHub CLI.
 Each local feature deletes its download caches and temporary files in the same step as its install, so they never reach an image layer.
@@ -106,6 +107,26 @@ Installs [TinyTeX](https://github.com/rstudio/tinytex) into `/opt/tinytex` from 
 It also runs `tlmgr init-usertree` for that user.
 
 Because TinyTeX is installed outside Quarto's own tree, `quarto check` reports it as `(external install)`.
+
+### `q2`
+
+Installs `q2`, the command of [Quarto 2](https://github.com/quarto-dev/q2), into `/usr/local/bin`.
+The feature is in `.devcontainer/quarto-2.0/q2/`, and only the 2.0 configuration uses it.
+It uses the official installer, which checks the signature of the download.
+
+::: {.codespaces-tags}
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `version` | `2.0` | A minor version, for its newest release, or an exact release, for example `2.0.56`. |
+| `pandocVersion` | `latest` | `latest`, or a release number from the `jgm/pandoc` repository. `q2` needs 3.13 or later. |
+
+:::
+
+`q2` does not contain Pandoc or Typst, so the feature also supplies them.
+It installs Pandoc into `/usr/local`, and links the Typst binary of Quarto 1 into `/usr/local/bin`.
+Quarto 1 must therefore be in `/opt/quarto`, as it is in the images of this project.
+Quarto 1 continues to use its own Pandoc.
 
 ## Upstream features
 

@@ -10,11 +10,19 @@ The new repository starts with the same files and structure, including every Dev
 
 ## Keep one configuration
 
-A template copy inherits eleven alternative configurations that you almost certainly do not need.
+A template copy inherits alternative configurations that you almost certainly do not need.
 Pick the one that matches your project, copy it over the default, and delete the rest:
 
 ```sh
 cp .devcontainer/quarto-1.9/devcontainer.json .devcontainer/devcontainer.json
+rm -rf .devcontainer/quarto-* .devcontainer/universal
+```
+
+The 2.0 configuration also needs its `q2` folder, so copy that folder before you delete the rest:
+
+```sh
+cp .devcontainer/quarto-2.0/devcontainer.json .devcontainer/devcontainer.json
+cp -R .devcontainer/quarto-2.0/q2 .devcontainer/q2
 rm -rf .devcontainer/quarto-* .devcontainer/universal
 ```
 
