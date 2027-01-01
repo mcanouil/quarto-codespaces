@@ -18,12 +18,11 @@ cp .devcontainer/quarto-1.9/devcontainer.json .devcontainer/devcontainer.json
 rm -rf .devcontainer/quarto-* .devcontainer/universal
 ```
 
-The 2.0 configuration also needs its `q2` folder, so copy that folder before you delete the rest:
+The 2.0 configuration also needs its `q2` folder.
+If you choose 2.0, run this command before you delete the rest:
 
 ```sh
-cp .devcontainer/quarto-2.0/devcontainer.json .devcontainer/devcontainer.json
 cp -R .devcontainer/quarto-2.0/q2 .devcontainer/q2
-rm -rf .devcontainer/quarto-* .devcontainer/universal
 ```
 
 Commit the result; the next Codespace or Dev Container build uses it.

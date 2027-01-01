@@ -93,7 +93,7 @@ link_typst() {
 }
 
 apt-get update -y
-apt-get install -y --no-install-recommends ca-certificates curl git minisign
+apt-get install -y --no-install-recommends --no-upgrade ca-certificates curl git minisign
 
 q2_version="$(resolve_q2_version "${VERSION}")"
 install_q2 "${q2_version}"
